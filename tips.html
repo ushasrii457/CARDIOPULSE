@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart Diet & Lifestyle Guide | CardioSenseAI</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"times new roman", times, serif;
+}
+body{
+    background:white;
+    color:#222;
+}
+.page-header{
+    background:#800000;
+    padding:50px 20px;
+    text-align:center;
+}
+
+.page-header h1{
+    font-size:40px;
+    color:#FFFDD6;
+}
+
+.page-header p{
+    margin-top:10px;
+    color:#555;
+    font-size:16px;
+}
+
+/* MAIN WRAPPER */
+.container{
+    max-width:1200px;
+    margin:50px auto;
+    padding:0 20px;
+}
+
+/* GRID */
+.card-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:30px;
+}
+
+/* CARD */
+.health-card{
+    background:#fff;
+    border-radius:16px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    overflow:hidden;
+    display:flex;
+    align-items:stretch; /* ✅ FIX: equal height */
+}
+
+/* LEFT CONTENT */
+.card-content{
+    padding:25px;
+    flex:1;
+}
+
+.card-content h2{
+    color:#1d3557;
+    margin-bottom:10px;
+}
+
+.card-content p{
+    font-size:14px;
+    color:#555;
+    margin-bottom:15px;
+}
+
+/* SECTION TITLES */
+.label{
+    font-weight:bold;
+    margin:12px 0 5px;
+    display:block;
+}
+
+.eat{color:#2a9d8f}
+.avoid{color:#e63946}
+.exercise{color:#457b9d}
+
+/* LIST */
+.card-content ul{
+    padding-left:18px;
+    margin-bottom:10px;
+}
+
+.card-content li{
+    font-size:14px;
+    margin-bottom:6px;
+}
+
+/* RIGHT IMAGE */
+.card-image{
+    width:220px;
+    background:#FFF6ED;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:15px 10px;
+    height:100%; /* ✅ FIX */
+}
+
+.card-image img{
+    width:90%;
+    height:auto; /* ✅ FIX */
+    border-radius:12px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    display:block;
+    flex-grow:1;
+    object-fit:cover;
+}
+
+/* bottom image spacing */
+.bottom-img{
+    margin-top:20px;
+}
+
+/* FULL WIDTH SECTION */
+.full-width{
+    grid-column:1 / -1;
+}
+
+/* TABLE */
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 6px 15px rgba(0,0,0,0.08);
+}
+
+table th, table td{
+    padding:10px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+/* Header improvement */
+table th{
+    background:#800000;
+    color:white;
+    font-weight:600;
+}
+
+/* Zebra striping */
+table tr:nth-child(even){
+    background:#fffaf5;
+}
+
+/* Hover effect */
+table tr:hover{
+    background:#fff2e6;
+}
+
+/* FOOTER NOTE */
+.note{
+    margin-top:40px;
+    background:#fff;
+    padding:20px;
+    text-align:center;
+    border-radius:12px;
+    font-size:14px;
+    color:#555;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .card-grid{
+        grid-template-columns:1fr;
+    }
+    .health-card{
+        flex-direction:column;
+    }
+    .card-image{
+        width:100%;
+        padding:15px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="page-header">
+    <h1>❤️ Heart Disease Diet & Lifestyle Guide</h1>
+    <p>Food, exercise & habits for a healthy heart</p>
+</div>
+
+<div class="container">
+
+<div class="card-grid">
+<div class="health-card">
+    <div class="card-content">
+        <h2>High Blood Pressure</h2>
+        <p>Constant high pressure damages heart & arteries.</p>
+
+        <span class="label eat">🥗 Eat</span>
+        <ul>
+            <li>Fruits (banana, berries)</li>
+            <li>Vegetables (spinach, beetroot)</li>
+            <li>Oats, brown rice</li>
+            <li>Low-fat dairy</li>
+            <li>Nuts (almonds, pumpkin seeds, flaxseeds)</li>
+        </ul>
+
+        <span class="label avoid">🚫 Avoid</span>
+        <ul>
+            <li>Salt > 1 tsp/day</li>
+            <li>Pickles, chips</li>
+            <li>Fast food</li>
+        </ul>
+
+        <span class="label exercise">🏃 Exercise</span>
+        <ul>
+            <li>Brisk walking</li>
+            <li>Yoga, cycling</li>
+        </ul>
+        <span class="label lifestyle">🧘 Lifestyle Tips</span>
+<ul>
+    <li>Reduce daily salt intake</li>
+    <li>Manage stress with yoga or meditation</li>
+    <li>Sleep 7–9 hours regularly</li>
+    <li>Avoid smoking & limit caffeine</li>
+</ul>
+
+<span class="label warning">🚨 Warning Signs</span>
+<ul>
+    <li>Severe headaches</li>
+    <li>Blurred vision</li>
+    <li>Chest pain</li>
+    <li>Shortness of breath</li>
+</ul>
+
+    </div>
+
+    <div class="card-image">
+  <img src="/static/Images/High-Blood-Pressure-eat.png" class="tip-img">
+  <img src="/static/Images/High-Blood-Pressure-avoid.png" class="tip-img bottom-img">
+  <img src="/static/Images/High-Blood-Pressure-extra.png" class="tip-img bottom-img">
+  <img src="/static/Images/High-Blood-Pressure-extras.png" class="tip-img bottom-img">
+</div>
+
+</div>
+
+<!-- 2 -->
+<div class="health-card">
+    <div class="card-content">
+        <h2>High Cholesterol</h2>
+
+        <span class="label eat">🥗 Eat</span>
+        <ul>
+            <li>Oats & barley</li>
+            <li>Walnuts, almonds</li>
+            <li>Olive oil</li>
+            <li>Salmon</li>
+            <li>Nuts (walnuts, chia seeds, almonds)</li>
+        </ul>
+
+        <span class="label avoid">🚫 Avoid</span>
+        <ul>
+            <li>Butter & ghee</li>
+            <li>Red meat</li>
+            <li>Bakery foods</li>
+        </ul>
+
+        <span class="label exercise">🏃 Exercise</span>
+        <ul>
+            <li>Jogging</li>
+            <li>150 min/week cardio</li>
+        </ul>
+        <span class="label lifestyle">🧘 Lifestyle Tips</span>
+<ul>
+    <li>Maintain a healthy weight</li>
+    <li>Avoid trans fats & processed foods</li>
+    <li>Stay physically active</li>
+    <li>Quit smoking</li>
+</ul>
+
+<span class="label warning">🚨 Warning Signs</span>
+<ul>
+    <li>Chest discomfort</li>
+    <li>Fatigue during activity</li>
+    <li>Yellowish skin deposits (xanthomas)</li>
+</ul>
+
+    </div>
+
+    <div class="card-image">
+  <img src="/static/Images/High-Cholesterol-eat.jpg.jpeg" class="tip-img">
+  <img src="/static/Images/High-Cholesterol-avoid.jpg.jpeg" class="tip-img bottom-img">
+  <img src="/static/Images/High-Cholesterol-extra.png" class="tip-img bottom-img">
+  <img src="/static/Images/High-Cholesterol-extras.png" class="tip-img bottom-img">
+</div>
+
+</div>
+
+<!-- 3 -->
+<div class="health-card">
+    <div class="card-content">
+        <h2>Coronary Artery Disease</h2>
+
+        <span class="label eat">🥗 Mediterranean Diet</span>
+        <ul>
+            <li>Fish & legumes</li>
+            <li>Vegetables & fruits</li>
+            <li>Olive oil, garlic</li>
+            <li>Nuts (walnuts, sesame, flaxseeds)</li>
+        </ul>
+
+        <span class="label avoid">🚫 Avoid</span>
+        <ul>
+            <li>Fried food</li>
+            <li>Sugary desserts</li>
+        </ul>
+
+        <span class="label exercise">🏃 Exercise</span>
+        <ul>
+            <li>Doctor-approved walking</li>
+            <li>Light cycling</li>
+        </ul>
+        <span class="label lifestyle">🧘 Lifestyle Tips</span>
+<ul>
+    <li>Follow a Mediterranean-style diet</li>
+    <li>Manage stress & anxiety</li>
+    <li>Avoid smoking & alcohol</li>
+    <li>Take medications as prescribed</li>
+</ul>
+
+<span class="label warning">🚨 Warning Signs</span>
+<ul>
+    <li>Chest pressure or tightness</li>
+    <li>Pain in arm, neck, or jaw</li>
+    <li>Shortness of breath</li>
+    <li>Nausea or dizziness</li>
+</ul>
+
+    </div>
+
+   <div class="card-image">
+  <img src="/static/Images/Coronary-Artery-Disease-eat.jpg.jpeg" class="tip-img">
+  <img src="/static/Images/Coronary-Arter-Disease-avoid.png" class="tip-img bottom-img">
+  <img src="/static/Images/Coronary-Artery-Disease-extra.png" class="tip-img bottom-img">
+  <img src="/static/Images/Coronary-Artery-Disease-extras.png" class="tip-img bottom-img">
+</div>
+
+</div>
+
+<!-- 4 -->
+<div class="health-card">
+    <div class="card-content">
+        <h2>Heart Attack Recovery</h2>
+
+        <span class="label eat">🥗 Diet</span>
+        <ul>
+            <li>Small frequent meals</li>
+            <li>High fiber</li>
+            <li>Lean protein</li>
+            <li>Nuts (chiaseeds, almonds, pumpkin seeds)</li>
+        </ul>
+
+        <span class="label avoid">🚫 Avoid</span>
+        <ul>
+            <li>Alcohol</li>
+            <li>Oily food</li>
+            <li>Smoking</li>
+        </ul>
+
+        <span class="label exercise">🏃 Exercise</span>
+        <ul>
+            <li>Slow walking</li>
+            <li>Breathing exercises</li>
+        </ul>
+        <span class="label lifestyle">🧘 Lifestyle Tips</span>
+<ul>
+    <li>Attend cardiac rehabilitation</li>
+    <li>Take medicines on schedule</li>
+    <li>Manage stress & avoid overexertion</li>
+    <li>Quit smoking permanently</li>
+</ul>
+
+<span class="label warning">🚨 Warning Signs</span>
+<ul>
+    <li>Recurring chest pain</li>
+    <li>Irregular heartbeat</li>
+    <li>Extreme fatigue</li>
+    <li>Swelling in legs or feet</li>
+</ul>
+
+    </div>
+
+    <div class="card-image">
+  <img src="/static/Images/Heart-Attack-Recovery-eat.png" class="tip-img">
+  <img src="/static/Images/Heart-Attack-Recovery-avoid.png" class="tip-img bottom-img">
+  <img src="/static/Images/Heart-Attack-Recovery-extra.png" class="tip-img bottom-img">
+  <img src="/static/Images/Heart-Attack-Recovery-extras.png" class="tip-img bottom-img">
+</div>
+
+</div>
+
+<!-- BEST EXERCISES -->
+<div class="health-card full-width">
+    <div class="card-content">
+        <h2>🧘 Best Exercises for Heart Health</h2>
+
+        <table>
+<tr><th>Exercise</th><th>Duration</th></tr>
+<tr><td>🚶 Walking</td><td>30–45 min</td></tr>
+<tr><td>🚴 Cycling</td><td>20–30 min</td></tr>
+<tr><td>🏊 Swimming</td><td>2–3 times/week</td></tr>
+<tr><td>🧘 Yoga</td><td>Daily</td></tr>
+<tr><td>🏋️ Strength Training</td><td>2x/week</td></tr>
+</table>
+    </div>
+</div>
+
+</div>
+
+<div class="note">
+    🚨 Seek medical help immediately if you experience chest pain, breathlessness, fainting, or rapid heartbeat.
+</div>
+
+</div>
+
+</body>
+</html>

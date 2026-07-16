@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Us | CARDIOPULSE</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body {
+    font-family: 'Times New Roman', Times, serif, Helvetica, sans-serif;
+    color: #222;
+    background: #FFF6ED;
+}
+.about-header {
+    height: 260px;
+    background: #8B1E1E;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.about-header-content {
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.about-header h1 {
+    color: #FFF6ED;
+    font-size: 42px;
+    font-weight: bold;
+}
+.header-png img {
+    height: 200px;        /* controlled height */
+    width: auto;          /* maintain aspect ratio */
+    object-fit: contain;  /* prevent stretching */
+}
+.about-content {
+    max-width: 1200px;
+    margin: 60px auto;
+    padding: 0 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 60px;
+}
+.about-text {
+    flex: 1;
+}
+.about-text p {
+    font-size: 19px;
+    line-height: 1.85;
+    font-weight: 500;
+    margin-bottom: 24px;
+}
+.about-image {
+    flex: 1;
+    text-align: center;
+}
+.about-image img {
+    width: 100%;
+    max-width: 420px;
+    border-radius: 12px;
+}
+.who-we-are {
+    padding: 80px 30px;
+    background: #FBEDE3;
+}
+.who-container {
+    max-width: 1200px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 60px;
+}
+.who-text {
+    flex: 1;
+}
+.who-text h2 {
+    font-size: 32px;
+    color: #8B1E1E;
+    margin-bottom: 10px;
+}
+.underline {
+    width: 60px;
+    height: 4px;
+    background: #8B1E1E;
+    margin-bottom: 25px;
+}
+.who-text p {
+    font-size: 17px;
+    line-height: 1.75;
+    color: #333;
+    margin-bottom: 15px;
+}
+.tagline {
+    font-weight: 600;
+    color: #8B1E1E;
+    margin-top: 15px;
+}
+
+.who-image {
+    flex: 1;
+    text-align: center;
+}
+
+.who-image img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: 12px;
+}
+.info-section {
+    max-width: 1200px;
+    margin: 80px auto;
+    padding: 0 30px;
+}
+
+.info-card {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    margin-bottom: 40px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.06);
+}
+
+.info-icon img {
+    width: 100px;
+}
+
+.info-text h2 {
+    font-size: 28px;
+    color: #8B1E1E;
+    margin-bottom: 10px;
+}
+
+.info-text p {
+    font-size: 16px;
+    line-height: 1.7;
+    color: #444;
+    margin-bottom: 10px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+
+    .about-content {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-header {
+        height: 200px;
+    }
+
+    .about-header h1 {
+        font-size: 34px;
+    }
+
+    .header-png img {
+        height: 120px;   /* adjusted for mobile */
+    }
+
+    .who-container,
+    .info-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .underline {
+        margin: 0 auto 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<section class="about-header">
+    <div class="about-header-content">
+        <h1>About Us</h1>
+        <div class="header-png">
+            <img src="/static/Svg/image4.svg" alt="About Illustration">
+        </div>
+    </div>
+</section>
+
+<!-- ABOUT CONTENT -->
+<section class="about-content">
+
+    <div class="about-text">
+        <p>
+            <p>
+    <strong>CardioPulse</strong> is an intelligent digital healthcare platform designed to support the early detection, awareness, and prevention of cardiovascular diseases. Heart disease remains one of the leading causes of mortality worldwide, and many cases can be prevented through timely risk identification and informed lifestyle decisions. CardioPulse aims to bridge the gap between medical knowledge and accessible digital technology.
+</p>
+
+<p>
+    Our platform utilizes machine learning algorithms trained on structured clinical datasets to evaluate critical health parameters such as age, blood pressure, cholesterol levels, chest pain type, blood sugar levels, electrocardiographic results, maximum heart rate, and other medically relevant indicators. By analyzing these risk factors, the system generates a predictive assessment that helps users understand their potential heart disease risk level.
+</p>
+
+<p>
+    Beyond prediction, CardioPulse focuses on awareness and education. We transform complex medical data into simple, clear, and user-friendly insights so that individuals without medical backgrounds can easily understand their health status. The platform encourages preventive care, regular monitoring, and proactive health management rather than reactive treatment.
+</p>
+
+<p>
+    Through the integration of healthcare expertise and data-driven intelligence, CardioPulse empowers individuals to take control of their cardiovascular health, make informed lifestyle adjustments, and seek medical consultation when necessary.
+</p>
+
+        </p>
+
+        <p>
+            We focus on early risk understanding, education, and digital innovation
+            to help individuals make informed heart-health decisions.
+        </p>
+    </div>
+
+    <div class="about-image">
+        <img src="/static/Images/about-us.jpeg" alt="Healthcare Analysis Illustration">
+    </div>
+
+</section>
+
+<!-- WHO WE ARE -->
+<section class="who-we-are">
+    <div class="who-container">
+
+        <div class="who-text">
+            <h2>Who We Are</h2>
+            <div class="underline"></div>
+
+            <p>
+                At CardioPulse, we are a passionate team of engineers and healthcare visionaries, dedicated to transforming how people monitor, understand, and manage heart health.
+            </p>
+
+            <p>
+                By merging cutting-edge technology with medical expertise, we deliver digital healthcare solutions that are not only reliable but also easy to access, empowering individuals to take charge of their wellbeing.
+            </p>
+
+            <p class="tagline">
+                “Empowering Your Heart, Digitally!”
+            </p>
+        </div>
+
+        <div class="who-image">
+            <img src="/static/Images/who-we-are.jpeg" alt="Heart Health Digital Solutions Illustration">
+        </div>
+
+    </div>
+</section>
+
+<!-- VISION / MISSION / GOAL -->
+<section class="info-section">
+
+    <div class="info-card">
+        <div class="info-icon">
+            <img src="/static/icons/vision.png" alt="Vision Icon">
+        </div>
+        <div class="info-text">
+            <h2>Our Vision</h2>
+            <p>
+                To be a leading and trusted digital healthcare platform, empowering every individual 
+                to proactively monitor, understand, and improve their heart health through innovative 
+                technology and actionable insights.
+            </p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">
+            <img src="/static/icons/focus.png" alt="Mission Icon">
+        </div>
+        <div class="info-text">
+            <h2>Our Mission</h2>
+            <p>
+                To educate, inspire, and equip people with accurate information, cutting-edge tools, 
+                and personalized digital solutions that enable informed decisions for a healthier heart.
+            </p>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <div class="info-icon">
+            <img src="/static/icons/goal.png" alt="Goal Icon">
+        </div>
+        <div class="info-text">
+            <h2>Our Goal</h2>
+            <p>
+                To minimize the burden of heart disease globally by promoting awareness, prevention, 
+                early detection, and actionable health insights that encourage long-term cardiovascular wellness.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+
+</body>
+</html>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CARDIOPULSE</title>
+
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+</head>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{
+    font-family:"Times New Roman", Times, serif;
+    background:#800000;
+    overflow-x:hidden;
+}
+header{
+    padding:16px 24px;   
+    background:#800000;
+    display:flex;
+    justify-content:center;
+}
+
+.navbar{
+    width:100%;
+    max-width:1400px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:40px;   
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:5px;   
+    flex-shrink:0; 
+}
+
+.logo img{
+    height:36px;
+}
+
+.logo span{
+    font-size:30px;   
+    letter-spacing:1px;
+  color:#fffdd0;
+    font-weight:700;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:18px;         
+    flex-wrap:nowrap;
+    
+}
+.nav-links a{
+    color:#fffdd0;
+    text-decoration:none;
+    font-family:"Times New Roman";
+    font-size:18px;
+    white-space:nowrap;
+    font-weight:600;
+}
+.user-icon{
+    margin-left:10px;
+    white-space:nowrap;
+    max-width:150px;      
+    overflow:hidden;
+    text-overflow:ellipsis;
+}
+.user-icon{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    cursor:pointer;
+    color:#fffdd0;
+    min-width:40px;
+}
+#userIcon{
+    font-size:20px;
+    line-height:1;
+    color:#f5f5f5;   /* soft white */
+}
+#userIcon{
+    font-size:20px;
+    line-height:1;
+}
+#userName{
+    font-size:11px;
+    margin-top:2px;
+    max-width:70px;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+}
+.dropdown{position:relative}
+.dropdown-content{
+    display:none;
+    position:absolute;
+    right:0;
+    top:35px;
+    background:#fff;
+    border-radius:12px;
+    min-width:240px;
+    box-shadow:0 10px 30px rgba(0,0,0,.2);
+}
+.dropdown-content a{
+    display:block;
+    padding:14px 22px;
+    color:#800000;
+    text-decoration:none;
+}
+.dropdown-content a:hover{background:#f2f2f2}
+.video-section{height:85vh;position:relative}
+#bg-video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    filter:brightness(40%);
+}
+.video-overlay{
+    position:relative;
+    z-index:2;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    color:#fffdd0;
+    text-align:center;
+}
+.video-overlay h1{font-size:56px}
+.video-overlay button{
+    margin-top:30px;
+    padding:14px 42px;
+    border:none;
+    border-radius:30px;
+    background:linear-gradient(135deg,#7B1E1E,#800000);
+    color:white;
+    cursor:pointer;
+}
+.act-now-section{
+    background:#fffdd0;
+    padding:80px 20px;
+    text-align:center;
+}
+.act-heading{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:20px;
+    margin-bottom:60px;
+}
+
+.act-heading span{
+    flex:1;
+    height:2px;
+    background:#800000;
+    max-width:200px;
+}
+.act-heading h1{
+    font-size:48px;
+    color:#800000;
+    font-weight:700;
+    line-height:1.2;
+}
+.act-now-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px, 1fr));
+    gap:40px;
+    max-width:1100px;
+    margin:auto;
+}
+.act-item{
+    text-align:center;
+}
+.act-icon{
+    width:80px;
+    height:80px;
+    background:#800000;
+    color:#fffdd0;
+    font-size:32px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:50%;
+    margin:0 auto 20px;
+}
+.act-item p{
+    color:#555;
+    font-size:18px;
+    line-height:1.6;
+}
+footer{
+    padding:30px;
+    text-align:center;
+    background:#800000;
+    color:#fffdd0;
+}
+.auth-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.7);
+    z-index:1100;
+    justify-content:center;
+    align-items:center;
+}
+.auth-container{
+    width:760px;
+    display:flex;
+    background:white;
+    border-radius:18px;
+    overflow:hidden;
+}
+.auth-left{
+    width:50%;
+    padding:45px;
+    background:linear-gradient(135deg,#800000,#4a0000);
+    color:#fffdd0;
+}
+.auth-left h1{
+    font-size:30px;
+    margin-bottom:10px;
+}
+.auth-left p{margin-bottom:25px}
+.feature-box{
+    margin-bottom:15px;
+    font-size:15px;
+}
+.auth-right{
+    width:50%;
+    padding:45px;
+    position:relative;
+}
+.auth-right h2{
+    text-align:center;
+    color:#800000;
+    margin-bottom:25px;
+}
+.auth-right input{
+    width:100%;
+    padding:12px 15px;
+    margin-bottom:15px;
+    border-radius:25px;
+    border:1px solid #ccc;
+    font-size:14px;
+}
+.auth-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#800000;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+}
+.auth-btn:hover{opacity:.9}
+
+/* CLOSE BUTTON */
+.close-btn{
+    position:absolute;
+    top:15px;
+    right:20px;
+    font-size:24px;
+    cursor:pointer;
+    color:#800000;
+}
+.dropdown-content {
+    z-index: 2000;   
+}
+.stats-section {
+    position: relative;
+    padding: 100px 20px;
+    text-align: center;
+    color: #fffdd0;
+    background: url("/static/Images/heart-bg.png") center/cover no-repeat;
+    background-attachment: fixed;
+}
+.stats-section::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(128, 0, 0, 0.7);
+    z-index: 0;
+}
+
+.stats-content {
+    position: relative;
+    z-index: 1;
+}
+.stats-title {
+    font-size: 42px;
+    margin-bottom: 50px;
+    font-family: "Times New Roman", serif;
+}
+
+/* Grid layout */
+.stats-grid {
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+    flex-wrap: wrap;
+}
+
+/* Each stat */
+.stat-item h3 {
+    font-size: 48px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.stat-item span {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.stat-item p {
+    margin-top: 10px;
+    font-size: 16px;
+    max-width: 180px;
+}
+
+/* Mobile fallback */
+@media (max-width: 768px) {
+    .stats-section {
+        background-attachment: scroll; /* mobile fix */
+    }
+
+    .stats-grid {
+        gap: 30px;
+    }
+}
+.about-purpose-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.about-card,
+.purpose-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 70px 8%;
+  gap: 60px;
+  min-height: 420px;
+}
+.about-card {
+  background: #fffdd0; /* cream */
+}
+
+.about-card h2 {
+  color: #8B1E1E; /* maroon */
+}
+.purpose-card {
+  background: #800000; /* deep maroon */
+  color: #fffdd0;
+}
+
+.purpose-card h2 {
+  color: #fffdd0;
+}
+.card-content {
+  flex: 1;
+  max-width: 520px;
+}
+
+.card-content h2 {
+  font-size: 38px;
+  margin-bottom: 18px;
+  font-weight: 700;
+}
+
+.card-content p {
+  font-size: 18px;
+  line-height: 1.9;
+  margin-bottom: 25px;
+}
+.card-image {
+  flex: 1;
+  text-align: right;
+}
+
+.card-image img {
+  width: 420px;
+  max-width: 100%;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+  object-fit: cover;
+}
+.card-btn {
+  display: inline-block;
+  padding: 14px 30px;
+  background: #8B1E1E;
+  color: #FFF6ED;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s ease;
+}
+
+.card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+}
+.card-btn.light {
+  background: #FFF6ED;
+  color: #8B1E1E;
+}
+@media (max-width: 900px) {
+
+  .about-purpose-wrapper {
+    grid-template-columns: 1fr;
+  }
+
+  .about-card,
+  .purpose-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 6%;
+  }
+
+  .card-image {
+    text-align: center;
+  }
+
+  .card-image img {
+    width: 300px;
+  }
+}
+#global-impact {
+    text-align: center;
+    padding: 50px 20px;
+    background: #fffdd0;
+}
+
+#global-impact h2 {
+    color: #800000;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+#global-impact p {
+    max-width: 700px;
+    margin: auto;
+    color: #333;
+    font-size: 16px;
+}
+
+#map {
+    height: 420px;
+    margin-top: 25px;
+    border: 3px solid #800000;
+    border-radius: 12px;
+}
+.global-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.global-heading span {
+    flex: 1;
+    height: 2px;
+    background: #800000;
+    max-width: 220px;
+}
+
+.global-heading h1 {
+    font-size: 48px;
+    color: #800000;
+    font-weight: 700;
+    line-height: 1.2;
+    font-family: "Times New Roman", serif;
+}
+/* ===== AUTH TEXT BUTTON ===== */
+.auth-box {
+    background: #fffdd0;
+    color: #800000;
+    padding: 6px 14px;
+    border-radius: 8px;
+    border: 1px solid #800000;
+    cursor: pointer;
+    text-align: center;
+    min-width: 90px;
+    transition: 0.3s ease;
+}
+
+.auth-box:hover {
+    background: #800000;
+    color: #fffdd0;
+}
+
+#authText {
+    font-size: 14px;
+    font-weight: 600;
+    display: block;
+}
+
+#userName {
+    font-size: 11px;
+    margin-top: 2px;
+    color: #800000;
+}
+</style>
+</head>
+<body>
+    <header>
+        <div class="navbar">
+            <div class="logo">
+    <img src="/static/Images/cardiopulse-icon.png" alt="CardioPulse">
+    <span>CARDIOPULSE</span>
+    
+</div>
+            <div class="nav-links">
+                <a href="/heart-info">Heart Guide</a>
+                <a href="/symptoms">Symptoms Checker</a>
+                
+
+                <div class="dropdown">
+                    <a href="javascript:void(0)" onclick="toggleMenu('heartMenu')">Heart Disease Prediction ▾</a>
+                    <div class="dropdown-content" id="heartMenu">
+                        <a href="/know-before-you-start">Know Before You Start</a>
+        <a href="javascript:void(0)" onclick="checkAccess('/prediction')">Heart Disease Risk Predictor</a>
+                        <a href="/risk-categories">Risk Categories</a>
+                    </div>
+                </div>
+
+                
+                <a href="/tips">Healthy Heart Tips</a>
+
+                <div class="dropdown">
+                    <a href="javascript:void(0)" onclick="toggleMenu('careMenu')">Care Navigator ▾</a>
+                    <div class="dropdown-content" id="careMenu">
+                        <a href="/trusted-doctors">Recommended Doctors</a>
+                        <a href="/trusted-hospitals">Recommended Hospitals</a>
+                    </div>
+                </div>  
+                <div class="auth-box" onclick="confirmLogout()">
+    <span id="authText">My Account</span>
+    <small id="userName"></small>
+</div>       
+            </div>
+        </div>
+    </header>
+
+   <section class="video-section">
+    <video autoplay muted loop playsinline id="bg-video">
+        <source src="/static/assets/video.mp4" type="video/mp4">
+    </video>
+    <div class="video-overlay">
+        
+<h1 style="font-family:'Times New Roman', serif; font-size:80px; color:#fffdd0; font-weight:bold;">
+    CARDIOPULSE
+</h1>    
+<p>CardioPulse is an advanced web-based heart disease risk prediction system.</p>
+        <button onclick="location.href='/learn-more'">Find out more</button>
+    </div>
+</section>
+
+  <section class="about-purpose">
+
+  <section class="about-purpose-wrapper">
+
+  <!-- ABOUT CARD -->
+  <div class="about-card">
+    <div class="card-content">
+      <h2>About CardioPulse</h2>
+      <p>
+        CardioPulse is an intelligent digital healthcare platform designed to
+        support early detection, awareness, and prevention of cardiovascular
+        diseases using predictive insights and health analytics.
+      </p>
+      <a href="/about" class="card-btn">Learn More</a>
+    </div>
+
+    <div class="card-image">
+      <img src="/static/Images/heart-awareness.png" alt="Heart Awareness">
+    </div>
+  </div>
+
+  <!-- PURPOSE CARD -->
+  <div class="purpose-card">
+    <div class="card-content">
+      <h2>Our Purpose</h2>
+      <p>
+        Our purpose is to empower individuals to take proactive control of their
+        heart health through early awareness, lifestyle guidance, and clear
+        insights that support prevention and long-term wellness.
+      </p>
+      <a href="/purpose" class="card-btn light">Read More</a>
+    </div>
+
+   <div class="card-image purpose-image">
+      <img src="/static/Images/purpose-heart.png" alt="Purpose of CardioPulse">
+    </div>
+  </div>
+</section>
+</section>
+<section class="stats-section">
+    <div class="stats-content">
+        <h2 class="stats-title">CardioPulse in Numbers</h2>
+
+        <div class="stats-grid">
+            <div class="stat-item">
+                <h3 class="count" data-target="17.9">0</h3>
+                <span>M+</span>
+                <p>Deaths each year from heart disease</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>1 in 4</h3>
+                <p>Adults at risk of cardiovascular disease</p>
+            </div>
+
+            <div class="stat-item">
+                <h3 class="count" data-target="80">0</h3>
+                <span>%</span>
+                <p>Preventable with early detection</p>
+            </div>
+
+            <div class="stat-item">
+                <h3 class="count" data-target="60">0</h3>
+                <span>%</span>
+                <p>People unaware of their heart risk</p>
+            </div>
+
+            <div class="stat-item">
+                <h3>24/7</h3>
+                <p>Continuous monitoring by CardioPulse</p>
+            </div>
+        </div>
+    </div>
+</section>
+    <section class="act-now-section">
+
+    <div class="act-heading">
+        <span></span>
+        <h1>Why we need to <br><strong>ACT NOW</strong></h1>
+        <span></span>
+    </div>
+
+    <div class="act-now-grid">
+
+        <div class="act-item">
+            <div class="act-icon">❤</div>
+            <p>CVDs are the number 1 cause of death globally: more people die annually from CVDs than from any other cause.</p>
+        </div>
+
+        <div class="act-item">
+            <div class="act-icon">❤</div>
+            <p>Out of the 16 million deaths under age 70 due to noncommunicable diseases, 82% occur in low and middle-income countries.</p>
+        </div>
+
+        <div class="act-item">
+            <div class="act-icon">❤</div>
+            <p>An estimated 17.5 million people died from CVDs in 2019, representing 32% of all global deaths.</p>
+        </div>
+
+        <div class="act-item">
+            <div class="act-icon">❤</div>
+            <p>Atherosclerotic cardiovascular disease is the underlying cause of most heart attacks and strokes.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- 🌍 GLOBAL HEART AWARENESS MAP -->
+<section id="global-impact">
+  
+  <div class="global-heading">
+      <span></span>
+      <h1>Global Heart Disease Awareness</h1>
+      <span></span>
+  </div>
+
+  <p>
+    CardioPulse promotes early detection of heart disease through intelligent prediction.
+    This map highlights global cardiovascular health awareness.
+  </p>
+
+  <div id="map"></div>
+</section>
+
+<footer>
+    © 2026 CardioPulse. All Rights Reserved.
+</footer>
+    <div id="authModal" class="auth-modal">
+        <div class="auth-container">
+            <div class="auth-left">
+                <h1>CardioPulse</h1>
+                <p>heart health prediction</p>
+                <div class="feature-box">❤️ Accurate Risk Prediction</div>
+                <div class="feature-box">📄 Download Medical Reports</div>
+                <div class="feature-box">🏥 Doctor & Hospital Suggestions</div>
+            </div>
+            <div class="auth-right" id="authRight">
+                <span class="close-btn" onclick="closeAuth()">×</span>
+                <h2 id="authTitle">Login</h2>
+                <input type="text" id="email" placeholder="Username or Email">
+                <input type="password" id="password" placeholder="Password">
+                <button class="auth-btn" onclick="handleLogin()">Login</button>
+                <p class="switch" style="margin-top:15px; text-align:center;">Don’t have an account? <span onclick="showSignup()" style="color:#800000; cursor:pointer; font-weight:bold;">Sign up</span></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+    // Your existing scripts follow here...
+    const BASE_URL = "http://127.0.0.1:5000";
+
+
+    window.onload = async function() {
+        try {
+            const response = await fetch(`${BASE_URL}/check_auth`, { 
+                method: "GET", 
+                credentials: 'include' 
+            });
+            const data = await response.json();
+            if (data.isLoggedIn) {
+                document.getElementById("userName").innerText = data.username;
+            }
+        } catch (e) {
+            console.log("No active session found.");
+        }
+    };
+
+    async function checkAccess(targetPage) {
+        try {
+            const response = await fetch(`${BASE_URL}/check_auth`, {
+                method: "GET",
+                credentials: 'include'
+            });
+            const data = await response.json();
+            if (data.isLoggedIn) {
+                window.location.href = targetPage;
+            } else {
+                alert("🚨 Access Denied! Please login or sign up to start your prediction.");
+                openAuth();
+            }
+        } catch (e) {
+            alert("Cannot reach the server.");
+        }
+    }
+
+    function toggleMenu(id) {
+        event.stopPropagation();
+        const menus = document.querySelectorAll('.dropdown-content');
+        menus.forEach(menu => {
+            if (menu.id !== id) menu.style.display = 'none';
+        });
+        const currentMenu = document.getElementById(id);
+        currentMenu.style.display = currentMenu.style.display === 'block' ? 'none' : 'block';
+    }
+
+    document.addEventListener('click', () => {
+        document.querySelectorAll('.dropdown-content').forEach(m => m.style.display = 'none');
+    });
+
+    function openAuth() { document.getElementById("authModal").style.display = "flex"; }
+    function closeAuth() { document.getElementById("authModal").style.display = "none"; }
+
+    async function handleLogin() {
+        const usernameInput = document.getElementById("email").value;
+        const passwordInput = document.getElementById("password").value;
+        try {
+            const response = await fetch(`${BASE_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: usernameInput, password: passwordInput }),
+                credentials: 'include'
+            });
+            const result = await response.json();
+            if (response.ok) {
+                alert("Login successful!");
+                document.getElementById("userName").innerText = result.username;
+
+                if (result.is_admin === true) { window.location.href = "/admin"; } 
+                else { closeAuth(); }
+            } else { alert("Login Failed: " + (result.error || "Unknown error")); }
+        } catch (e) { alert("Cannot reach the server."); }
+    }
+
+    async function handleSignup() {
+        const userValue = document.getElementById("reg_user").value;
+        const passValue = document.getElementById("reg_pass").value;
+        if (!userValue || !passValue) { alert("Please fill in all fields"); return; }
+        try {
+            const response = await fetch(`${BASE_URL}/signup`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ username: userValue, password: passValue })
+            });
+            if (response.ok) { alert("Success! Account created."); showLogin(); } 
+            else { const data = await response.json(); alert("Error: " + data.error); }
+        } catch (error) { alert("Could not reach the backend."); }
+    }
+
+    function showSignup() {
+        document.getElementById("authRight").innerHTML = `
+            <span class="close-btn" onclick="closeAuth()">×</span>
+            <h2>Sign Up</h2>
+            <input type="text" id="reg_user" placeholder="Create Username">
+            <input type="password" id="reg_pass" placeholder="Create Password">
+            <button class="auth-btn" onclick="handleSignup()">Create Account</button>
+            <p class="switch" style="margin-top:15px; text-align:center;">Already have an account? <span onclick="showLogin()" style="color:#800000; cursor:pointer; font-weight:bold;">Login</span></p>
+        `;
+    }
+
+    function showLogin() {
+        document.getElementById("authRight").innerHTML = `
+            <span class="close-btn" onclick="closeAuth()">×</span>
+            <h2 id="authTitle">Login</h2>
+            <input type="text" id="email" placeholder="Username or Email">
+            <input type="password" id="password" placeholder="Password">
+            <button class="auth-btn" onclick="handleLogin()">Login</button>
+            <p class="switch" style="margin-top:15px; text-align:center;">Don’t have an account? <span onclick="showSignup()" style="color:#800000; cursor:pointer; font-weight:bold;">Sign up</span></p>
+        `;
+    }
+
+    async function handleLogout() {
+        try {
+            await fetch(`${BASE_URL}/logout`, { method: "GET", credentials: 'include' });
+            alert("Logged out!");
+            window.location.reload(); 
+        } catch (e) { alert("Logout failed."); }
+    }
+
+    function confirmLogout() {
+        const username = document.getElementById("userName").innerText;
+if (!username) { openAuth(); }
+
+        else { if (confirm("Do you want to logout?")) { handleLogout(); } }
+    }
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const counters = document.querySelectorAll('.count');
+    const statsSection = document.querySelector('.stats-section');
+
+    function animateCounters() {
+        counters.forEach(counter => {
+
+            const target = parseFloat(counter.getAttribute('data-target'));
+            let count = 0;
+
+            const update = () => {
+                const increment = target / 120;
+
+                count += increment;
+
+                if (count < target) {
+                    counter.innerText = count.toFixed(1);
+                    requestAnimationFrame(update);
+                } else {
+                    counter.innerText = target;
+                }
+            };
+
+            update();
+        });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                animateCounters();
+                observer.unobserve(statsSection);
+            }
+        });
+    }, { threshold: 0.5 });
+
+    observer.observe(statsSection);
+
+});
+</script>
+<script>
+var map = L.map('map', {
+    zoomControl: false,      // remove + and - buttons
+    scrollWheelZoom: false,  // disable mouse scroll zoom
+    doubleClickZoom: false,  // disable double-click zoom
+    boxZoom: false,          // disable box zoom
+    keyboard: false,         // disable keyboard zoom
+    dragging: true,          // allow movement
+    touchZoom: false         // disable pinch zoom on mobile
+}).setView([20, 0], 2);
+
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap contributors'
+}).addTo(map);
+
+// Heart icon
+var heartIcon = L.icon({
+    iconUrl: 'https://cdn-icons-png.flaticon.com/512/833/833472.png',
+    iconSize: [28, 28]
+});
+
+// Markers
+var locations = [
+    { coords: [20.5937, 78.9629], text: "<b>India</b><br>Rising cardiovascular risk due to lifestyle changes." },
+    { coords: [37.0902, -95.7129], text: "<b>USA</b><br>1 in 4 deaths caused by heart disease." },
+    { coords: [51.1657, 10.4515], text: "<b>Europe</b><br>Major focus on preventive cardiology." },
+    { coords: [-25.2744, 133.7751], text: "<b>Australia</b><br>Preventive care reduces risk." },
+    { coords: [35.6762, 139.6503], text: "<b>Japan</b><br>Healthy lifestyle linked to lower risk." },
+
+    // 🌎 North America
+    { coords: [56.1304, -106.3468], text: "<b>Canada</b><br>Strong awareness programs reduce heart disease." },
+    { coords: [23.6345, -102.5528], text: "<b>Mexico</b><br>Obesity and diabetes increase cardiac risk." },
+    { coords: [21.1619, -86.8515], text: "<b>Caribbean</b><br>Hypertension is a major health concern." },
+
+    // 🌍 South America
+    { coords: [-14.2350, -51.9253], text: "<b>Brazil</b><br>Hypertension is a major public health issue." },
+    { coords: [-34.6037, -58.3816], text: "<b>Argentina</b><br>Urban lifestyle increases heart risk." },
+    { coords: [-33.4489, -70.6693], text: "<b>Chile</b><br>Preventive care improving heart health." },
+    { coords: [4.7110, -74.0721], text: "<b>Colombia</b><br>Rising cases of cardiovascular disease." },
+
+    // 🌍 Europe
+    { coords: [48.8566, 2.3522], text: "<b>France</b><br>Balanced diet linked to lower heart disease rates." },
+    { coords: [41.9028, 12.4964], text: "<b>Italy</b><br>Mediterranean diet supports heart health." },
+    { coords: [40.4168, -3.7038], text: "<b>Spain</b><br>Active lifestyle reduces cardiovascular risk." },
+    { coords: [52.5200, 13.4050], text: "<b>Germany</b><br>Focus on early detection and prevention." },
+    { coords: [59.3293, 18.0686], text: "<b>Sweden</b><br>Low smoking rates improve heart health." },
+
+    // 🌍 Africa
+    { coords: [6.5244, 3.3792], text: "<b>Nigeria</b><br>Growing burden of heart disease in cities." },
+    { coords: [-1.2921, 36.8219], text: "<b>Kenya</b><br>Urbanization increases cardiac risks." },
+    { coords: [30.0444, 31.2357], text: "<b>Egypt</b><br>High rates of hypertension reported." },
+    { coords: [-30.5595, 22.9375], text: "<b>South Africa</b><br>Lifestyle changes raise heart disease risk." },
+
+    // 🌏 Asia
+    { coords: [39.9042, 116.4074], text: "<b>China</b><br>Rapid urbanization increases heart health risks." },
+    { coords: [28.6139, 77.2090], text: "<b>India (Delhi)</b><br>Air pollution contributes to cardiac issues." },
+    { coords: [24.8607, 67.0011], text: "<b>Pakistan</b><br>High cholesterol levels are common." },
+    { coords: [23.8103, 90.4125], text: "<b>Bangladesh</b><br>Increasing heart disease in urban populations." },
+    { coords: [13.7563, 100.5018], text: "<b>Thailand</b><br>Dietary changes impact heart health." },
+    { coords: [1.3521, 103.8198], text: "<b>Singapore</b><br>Strong preventive healthcare systems." },
+    { coords: [3.1390, 101.6869], text: "<b>Malaysia</b><br>Rising obesity rates affect heart health." },
+    { coords: [25.2048, 55.2708], text: "<b>UAE</b><br>Sedentary lifestyle increases risk factors." },
+
+    // 🌏 Oceania
+    { coords: [-36.8485, 174.7633], text: "<b>New Zealand</b><br>Public health efforts reduce heart disease." },
+    { coords: [-9.4438, 147.1803], text: "<b>Papua New Guinea</b><br>Limited healthcare access increases risk." }
+];
+
+
+locations.forEach(loc => {
+    L.marker(loc.coords, { icon: heartIcon })
+        .addTo(map)
+        .bindPopup(loc.text);
+});
+</script>
+</body>
+</html>

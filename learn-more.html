@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learn More - CardioPulse</title>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background: #FFF6ED;
+      color: #111;
+      font-family: "Times New Roman", Times, serif;
+      margin: 0;
+    }
+    main {
+      padding: 2.8rem 1.6rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    a.back-link {
+      color: #ff3b60;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    p {
+      font-size: 1.12rem;
+      font-weight: 500;
+      line-height: 1.85;
+      color: #1a1a1a;
+      margin-bottom: 1rem;
+    }
+    li {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.8;
+      color: #1a1a1a;
+      margin-bottom: 0.6rem;
+    }
+    ul { padding-left: 1.4rem; }
+    h1 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      margin-bottom: 2.4rem;
+      position: relative;
+    }
+    h1::after {
+      content: "";
+      display: block;
+      width: 95px;
+      height: 5px;
+      background: linear-gradient(90deg, #ff3b60, #ff8fa3);
+      margin-top: 0.6rem;
+      border-radius: 5px;
+    }
+    h2 {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #111;
+      background: #fff1f4;
+      padding: 0.5rem 1.1rem;
+      border-left: 6px solid #ff3b60;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 1.4rem;
+    }
+    h3 {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ff3b60;
+      margin-bottom: 0.7rem;
+      position: relative;
+      padding-left: 16px;
+    }
+
+    h3::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 75%;
+      background: #ff3b60;
+      border-radius: 3px;
+    }
+
+    /* ===== SECTIONS ===== */
+    .info-section { margin-bottom: 4.5rem; }
+
+    /* ===== FLEX LAYOUT ===== */
+    .split {
+      display: flex;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .split.reverse { flex-direction: row-reverse; }
+
+    .text { flex: 1.35; }
+
+    .image {
+      flex: 0.9;
+      display: flex;
+      justify-content: center;
+    }
+
+    .image img {
+      width: 100%;
+      max-width: 440px;
+      border-radius: 18px;
+      box-shadow: 0 16px 38px rgba(0,0,0,0.16);
+      filter: brightness(1.1) contrast(1.08);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      .split,
+      .split.reverse { flex-direction: column; }
+
+      h1 { font-size: 2.3rem; }
+
+      p, li { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+
+    <h1>Learn More</h1>
+
+    <!-- INTRO -->
+    <div class="info-section">
+      <p>
+        CardioPulse is a cutting-edge digital health platform dedicated to heart disease awareness, prevention, and early detection. 
+        Our mission is to empower individuals with the knowledge, tools, and insights they need to take proactive control of their cardiovascular health, make informed choices, and embrace a heart-healthy lifestyle.
+      </p>
+      <p>
+        Through intuitive digital solutions, personalized assessments, and easy-to-understand health information, we aim to make heart care accessible, reliable, and actionable for everyone.
+      </p>
+    </div>
+
+    <!-- OUR MISSION -->
+    <div class="info-section split">
+      <div class="text">
+        <h2>Our Mission</h2>
+        <p>At CardioPulse, our mission is to:</p>
+        <ul>
+          <li>Raise awareness about heart health by providing accurate and practical information on risk factors, symptoms, and preventive measures.</li>
+          <li>Offer innovative digital tools for personalized risk assessment, lifestyle tracking, and symptom monitoring, making complex health data easy to understand.</li>
+          <li>Encourage early action by helping users identify warning signs, seek timely medical guidance, and adopt preventive strategies for long-term heart wellness.</li>
+        </ul>
+      </div>
+
+      <div class="image">
+        <img src="/static/Images/(LM)our mission-image.jpeg" alt="Doctor explaining heart health">
+      </div>
+    </div>
+
+    <!-- OUR FEATURES -->
+    <div class="info-section">
+      <h2>Our Features</h2>
+    </div>
+
+    <!-- FEATURE 1 -->
+    <div class="info-section split reverse">
+      <div class="text">
+        <h3>Heart Disease Prediction</h3>
+        <p>
+          Our advanced Heart Disease Prediction tool provides users with a personalized assessment of their risk for heart-related conditions. 
+          By analyzing essential health metrics such as age, blood pressure, cholesterol levels, and lifestyle habits, it delivers actionable insights tailored to each individual.
+        </p>
+        <p>
+          Results are presented in an easy-to-understand format, showing whether the user's risk is low, moderate, or high. 
+          This empowers users to take proactive steps toward improving their heart health before potential issues arise.
+        </p>
+        <p>
+          Please note: This tool is designed for awareness and prevention and is not a substitute for professional medical advice.
+        </p>
+      </div>
+
+      <div class="image">
+        <img src="/static/Images/(LM)heartprediction-image.jpeg" alt="Heart disease prediction dashboard">
+      </div>
+    </div>
+
+    <!-- FEATURE 2 -->
+    <div class="info-section split">
+      <div class="text">
+        <h3>Symptoms Checker</h3>
+        <p>
+          The Symptoms Checker allows users to evaluate potential heart-related concerns based on the signs and symptoms they experience. 
+          By entering a few simple details, users receive guidance on whether their symptoms may require professional attention.
+        </p>
+        <p>
+          This feature promotes early awareness, encourages timely medical consultation, and supports users in taking preventive steps to maintain heart health.
+        </p>
+      </div>
+
+      <div class="image">
+        <img src="/static/Images/(LM)symptoms-image.jpeg" alt="Doctor checking symptoms on tablet">
+      </div>
+    </div>
+
+    <!-- FEATURE 3 -->
+    <div class="info-section split reverse">
+      <div class="text">
+        <h3>Risk Categories</h3>
+        <p>
+          Our Risk Categories feature provides a clear overview of a user's heart health status. 
+          Based on the assessment results, individuals are classified into Low, Moderate, or High risk categories, allowing for personalized health recommendations.
+        </p>
+        <p>
+          Each category is explained in simple, actionable terms, helping users understand their results and the steps they can take to protect and improve their cardiovascular health.
+        </p>
+      </div>
+
+      <div class="image">
+        <img src="/static/Images/(LM)risk-image.jpeg" alt="Heart risk level chart">
+      </div>
+    </div>
+
+    <!-- OUR VISION -->
+    <div class="info-section">
+      <h2>Our Vision</h2>
+      <p>
+        Our vision is to create a world where everyone has easy access to accurate heart health information and preventive tools. 
+        We strive to empower people to make informed choices, adopt heart-healthy habits, and live longer, healthier lives by prioritizing prevention, early detection, and proactive care.
+      </p>
+    </div>
+
+  </main>
+</body>
+</html>

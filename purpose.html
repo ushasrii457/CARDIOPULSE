@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Purpose | CardioPulse</title>
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: "Segoe UI", 'Times New Roman', Times, serif, sans-serif;
+    color:#222;
+    line-height:1.8;
+}
+.hero{
+    background:linear-gradient(90deg,#800000,#800000);
+    padding:45px 40px; /* ✅ reduced height */
+    color:#FFF6ED;
+}
+.hero-container{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:30px;
+}
+.hero-image-left,
+.hero-image-right{
+    flex:1;
+}
+.hero-image-left{
+    text-align:left;
+}
+.hero-image-right{
+    text-align:right;
+}
+.hero-image-left img,
+.hero-image-right img{
+    width:100%;
+    max-width:260px; /* ✅ reduced image size */
+    height:auto;
+}
+.hero-title{
+    flex:1;
+    text-align:center;
+}
+.hero-title h1{
+    font-size:44px; /* ✅ reduced from 52px */
+    font-weight:600;
+}
+.section{
+    padding:70px 8%;
+}
+.light{
+    background:#FFF6ED;
+}
+.section-title{
+    font-size:36px;
+    color:#0a3c66;
+    margin-bottom:15px;
+}
+.section-line{
+    width:70px;
+    height:4px;
+    background:#0a3c66;
+    margin-bottom:30px;
+}
+.purpose-text{
+    max-width:900px;
+    margin:auto;
+    font-size:18px;
+    text-align:left;
+}
+.purpose-text p{
+    margin-bottom:25px;
+}
+.purpose-wrapper{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:60px;
+}
+.purpose-left{
+    flex:1.2;
+}
+.purpose-right{
+    flex:1;
+    display:flex;
+    justify-content:center;
+}
+.purpose-right img{
+    width:100%;
+    max-width:420px;
+    border-radius:14px;
+    box-shadow:0 12px 30px rgba(0,0,0,0.15);
+}
+.content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:60px;
+}
+.text{
+    flex:1;
+    font-size:18px;
+}
+.text p{
+    margin-bottom:22px;
+}
+
+.image{
+    flex:1;
+    text-align:center;
+}
+.image img{
+    max-width:100%;
+    height:auto;
+}
+@media(max-width:900px){
+
+    .hero-container{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-title h1{
+        font-size:32px;
+    }
+
+    .hero-image-left img,
+    .hero-image-right img{
+        max-width:200px;
+    }
+
+    .content{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .section{
+        padding:60px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="hero-container">
+
+        <!-- LEFT SVG IMAGE -->
+        <div class="hero-image-left">
+            <img src="/static/Svg/image01.svg" alt="Left Illustration">
+        </div>
+
+        <!-- CENTER TITLE -->
+        <div class="hero-title">
+            <h1>Purpose</h1>
+        </div>
+
+        <!-- RIGHT SVG IMAGE -->
+        <div class="hero-image-right">
+            <img src="/static/Svg/image9.svg" alt="Purpose Illustration">
+        </div>
+    </div>
+</section>
+<!-- PURPOSE CONTENT -->
+<section class="section">
+    <div class="purpose-wrapper">
+
+        <!-- LEFT TEXT -->
+        <div class="purpose-left">
+            <div class="purpose-text">
+
+                <h2 class="section-title">Our Purpose</h2>
+                <div class="section-line"></div>
+
+                <p>
+                    The purpose of <strong>CardioPulse</strong> is to empower individuals to take proactive control of their heart health. 
+                    We aim to increase early awareness of cardiovascular risks and provide actionable guidance that helps prevent heart disease before it develops.
+                </p>
+
+                <p>
+                    Many cardiovascular conditions progress silently without obvious symptoms. 
+                    CardioPulse bridges this gap by analyzing vital health indicators, lifestyle habits, and personal risk factors, giving users a clear understanding of their heart health status.
+                </p>
+
+                <p>
+                    By translating complex medical data into intuitive and actionable insights, we enable users to make informed decisions, adopt heart-healthy habits, and seek timely medical guidance when needed.
+                </p>
+
+                <p>
+                    Our mission is to inspire long-term cardiovascular well-being, promote healthier lifestyles, and make reliable digital health solutions accessible to everyone—supporting prevention, awareness, and early intervention.
+                </p>
+
+            </div>
+        </div>
+
+        <!-- RIGHT IMAGE -->
+        <div class="purpose-right">
+            <img src="/static/Images/purpose-heart.jpg.jpeg" alt="Heart health illustration">
+        </div>
+
+    </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="section light">
+    <div class="content">
+
+        <div class="image">
+            <img src="/static/Images/what-we-do.jpeg" alt="Digital heart healthcare illustration">
+        </div>
+
+        <div class="text">
+            <h2 class="section-title">What We Do</h2>
+            <div class="section-line"></div>
+
+            <p>
+                CardioPulse provides personalized heart health insights by analyzing key metrics such as age, blood pressure, cholesterol, lifestyle choices, and medical history. 
+                This helps users understand their cardiovascular risk clearly and take informed steps to maintain a healthy heart.
+            </p>
+
+            <p>
+                By combining medical knowledge with intelligent algorithms, our platform transforms complex health data into clear, actionable, and easy-to-understand assessments that everyone can use.
+            </p>
+
+            <p>
+                Acting as a digital companion, CardioPulse encourages regular monitoring, preventive care, and empowered discussions with healthcare professionals—making heart health management simple, practical, and accessible for all.
+            </p>
+
+        </div>
+
+    </div>
+</section>
+
+</body>
+</html>

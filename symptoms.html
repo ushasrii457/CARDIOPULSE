@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symptoms Checker | CARDIOPULSE</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    font-family:"Times New Roman", Times, serif;
+    color:#1f2937;
+    overflow-x:hidden;
+    background:#eaf4fb;
+}
+.bg-wrapper{position:fixed;inset:0;z-index:-5;}
+.bg-base{
+    position:absolute;inset:0;
+    background:
+        linear-gradient(rgba(13,56,86,.92),rgba(19,31,40,.92)),
+        url("Images/heart1-form.jpeg") center / cover no-repeat;
+}
+.page-header{
+    padding:90px 20px 35px;
+    text-align:center;
+}
+.page-header h1{
+    font-size:46px;
+    font-weight:700;
+    color:#fffdd0;
+}
+.page-content{
+    max-width:1100px;
+    margin:35px auto 90px;
+    padding:60px 70px;
+    background:rgba(255,255,255,0.96);
+    border-radius:24px;
+    box-shadow:0 30px 70px rgba(0,0,0,0.12);
+    backdrop-filter: blur(10px);
+}
+.page-content p{
+    font-size:18px;
+    line-height:1.85;
+    margin-bottom:22px;
+}
+.page-content h2{
+    margin-top:45px;
+    margin-bottom:16px;
+    font-size:26px;
+    color:#163a5f;
+}
+.page-content ul,
+.page-content ol{
+    margin-left:22px;
+    margin-bottom:28px;
+}
+.page-content li{margin-bottom:10px;}
+.symptom-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+    gap:18px;
+    margin-top:20px;
+}
+.symptom-card{
+    background:#f3f8ff;
+    border-left:6px solid #2563eb;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 8px 18px rgba(0,0,0,0.08);
+}
+.symptom-card h3{margin-bottom:6px;color:#163a5f;}
+.warning-box{
+    background:#ffe9e9;
+    border-left:6px solid #d62828;
+    padding:18px;
+    border-radius:12px;
+    margin:25px 0;
+}
+.info-box{
+    background:#e7f5ff;
+    border-left:6px solid #1d4ed8;
+    padding:18px;
+    border-radius:12px;
+    margin:25px 0;
+}
+.back-link{
+    display:inline-block;
+    margin-top:45px;
+    color:#2563eb;
+    font-weight:600;
+    text-decoration:none;
+}
+.back-link:hover{text-decoration:underline;}
+
+@media(max-width:900px){
+    .page-header h1{font-size:34px;}
+    .page-content{padding:35px 26px;}
+}
+</style>
+</head>
+<body>
+<div class="bg-wrapper">
+    <div class="bg-base"></div>
+</div>
+<div class="page-header">
+    <h1>Symptoms Checker</h1>
+</div>
+<div class="page-content">
+
+    <p>
+        Your heart sends signals when something is wrong. Recognizing symptoms early can prevent serious complications.
+        This Symptoms Checker helps you understand common warning signs and when to seek medical care.
+    </p>
+
+    <div class="info-box">
+        <strong>Important:</strong> This tool provides educational guidance only and does not replace professional medical diagnosis.
+    </div>
+
+    <h2>🫀 Common Heart-Related Symptoms</h2>
+
+    <div class="symptom-grid">
+
+        <div class="symptom-card">
+            <h3>Chest Pain or Pressure</h3>
+            <p>May feel like tightness, squeezing, or burning in the chest. A key warning sign of heart attack.</p>
+        </div>
+
+        <div class="symptom-card">
+            <h3>Shortness of Breath</h3>
+            <p>Difficulty breathing during rest or mild activity may indicate heart or lung problems.</p>
+        </div>
+
+        <div class="symptom-card">
+            <h3>Palpitations</h3>
+            <p>Feeling of rapid, pounding, or irregular heartbeat.</p>
+        </div>
+
+        <div class="symptom-card">
+            <h3>Unusual Fatigue</h3>
+            <p>Extreme tiredness without exertion can signal heart inefficiency.</p>
+        </div>
+
+        <div class="symptom-card">
+            <h3>Dizziness or Fainting</h3>
+            <p>Reduced blood flow to the brain can cause lightheadedness.</p>
+        </div>
+
+        <div class="symptom-card">
+            <h3>Swelling in Legs or Feet</h3>
+            <p>Fluid buildup due to heart failure can cause swelling.</p>
+        </div>
+
+    </div>
+
+    <h2>⚠️ When Symptoms Become Dangerous</h2>
+
+    <div class="warning-box">
+        Seek immediate medical attention if you experience:
+        <ul>
+            <li>Severe chest pain lasting more than a few minutes</li>
+            <li>Pain spreading to arm, jaw, neck, or back</li>
+            <li>Sudden shortness of breath</li>
+            <li>Cold sweats, nausea, or fainting</li>
+        </ul>
+    </div>
+
+    <h2>🔍 Possible Causes Behind Symptoms</h2>
+    <ul>
+        <li>High blood pressure</li>
+        <li>High cholesterol</li>
+        <li>Coronary artery disease</li>
+        <li>Arrhythmia (irregular heartbeat)</li>
+        <li>Heart valve disorders</li>
+        <li>Heart failure</li>
+    </ul>
+
+    <h2>🧪 Risk Factors That Increase Symptoms</h2>
+    <ul>
+        <li>Smoking and tobacco use</li>
+        <li>Diabetes</li>
+        <li>Obesity</li>
+        <li>Sedentary lifestyle</li>
+        <li>Stress and anxiety</li>
+        <li>Family history of heart disease</li>
+    </ul>
+
+    <h2>⚙️ How the Symptoms Checker Works</h2>
+    <ol>
+        <li><strong>Input Your Symptoms</strong> — Select symptoms you are experiencing.</li>
+        <li><strong>Pattern Analysis</strong> — The system compares symptoms with known heart conditions.</li>
+        <li><strong>Risk Insight</strong> — Identifies possible heart-related concerns.</li>
+        <li><strong>Guidance</strong> — Suggests medical consultation and prevention tips.</li>
+    </ol>
+
+    <h2>🌟 Why Use This Checker?</h2>
+    <ul>
+        <li><strong>Early Awareness:</strong> Detect potential heart risks sooner</li>
+        <li><strong>Convenience:</strong> Quick guidance from home</li>
+        <li><strong>Education:</strong> Learn what your symptoms may indicate</li>
+        <li><strong>Prevention:</strong> Take proactive steps for heart health</li>
+    </ul>
+
+    <h2>❤️ Protect Your Heart</h2>
+    <p>
+        Many heart conditions can be prevented through healthy lifestyle choices such as balanced diet,
+        regular exercise, stress management, and routine medical checkups.
+    </p>
+
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+</div>
+
+</body>
+</html>

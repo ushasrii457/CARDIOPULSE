@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Risk Predictor | CardioPulse</title>
+
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body, html { font-family:"Segoe UI", Arial, sans-serif; min-height:100vh; overflow-x:hidden; }
+        #bg-video {
+            position: fixed;
+            right:0; bottom:0;
+            min-width:100%;
+            min-height:100%;
+            object-fit:cover;
+            z-index:-1;
+            filter: brightness(40%);
+        }
+
+        .container { display:flex; justify-content:center; align-items:center; padding:60px 20px; }
+        
+        .form-card { 
+            background: rgba(255,255,255,0.95); 
+            padding:40px; 
+            border-radius:20px; 
+            width:100%; 
+            max-width:650px; 
+            box-shadow:0 10px 25px rgba(0,0,0,0.3); 
+        }
+
+        h2 { text-align:center; color:#800000; margin-bottom:10px; }
+        .subtitle { text-align: center; color: #555; margin-bottom: 25px; font-size: 0.9rem; }
+
+        .input-group { margin-bottom:16px; }
+        label { display:block; font-weight:bold; margin-bottom:5px; color:#800000; }
+        input, select { width:100%; padding:12px; border-radius:8px; border:2px solid #800000; font-size:15px; }
+
+        .btn { width:100%; padding:15px; background:#800000; color:#fff; border:none; border-radius:10px; font-size:1.1rem; cursor:pointer; transition:0.3s; margin-top: 10px;}
+        .btn:hover { background:#a00000; }
+
+        .sample-btn {
+            background: #555;
+            color: white;
+            padding: 8px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+            display: block;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            font-size: 0.85rem;
+        }
+
+        /* 📊 Modal */
+        .modal {
+            display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85);
+            z-index:1000; align-items:center; justify-content:center;
+        }
+        .modal-content {
+            background:white; padding:35px; width:90%; max-width:450px; border-radius:20px;
+            text-align:center; animation:fadeIn 0.4s ease;
+        }
+        @keyframes fadeIn { from { transform:scale(0.8); opacity:0; } to { transform:scale(1); opacity:1; } }
+        
+        .modal-content h1 { font-size:2.5rem; margin:15px 0; color:#800000; }
+        .modal-content button { margin-top:12px; width:100%; padding:12px; border-radius:8px; border:none; cursor:pointer; font-weight: bold; }
+        
+        .dl-btn { background:#800000; color:white; }
+        .close-btn { background:#eee; color:#333; }
+        .close-btn{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:22px;
+    cursor:pointer;
+}
+.modal-content{
+    position:relative;
+}/* Info icon and tooltip */
+.info-wrapper{
+position:relative;
+display:inline-block;
+margin-left:6px;
+}
+
+.info-icon{
+background:#800000;
+color:white;
+border-radius:50%;
+padding:2px 7px;
+font-size:12px;
+cursor:pointer;
+}
+
+.tooltip{
+visibility:hidden;
+width:260px;
+background:white;
+color:#333;
+text-align:left;
+border-radius:8px;
+padding:10px;
+border:1px solid #ccc;
+position:absolute;
+z-index:100;
+top:-5px;
+left:25px;
+font-size:13px;
+box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+.info-wrapper:hover .tooltip{
+visibility:visible;
+}
+
+/* Warning messages */
+.warning{
+color:#c00000;
+font-size:13px;
+margin-top:5px;
+display:none;
+font-weight:500;
+}
+
+    </style>
+</head>
+<body>
+
+<video autoplay muted loop playsinline id="bg-video">
+    <source src="/static/assets/video.mp4" type="video/mp4">
+</video>
+
+<div class="container">
+  <div class="form-card">
+    <h2>Heart Health Clinical Data</h2>
+    <p class="subtitle">Please fill in the patient details for risk analysis</p>
+
+    <button type="button" class="sample-btn" onclick="fillSampleData()">🧪 Load High Risk Sample</button>
+
+   <form id="predictionForm">
+<div class="input-group">
+<label for="p_name">
+Patient Name
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Enter the full name of the patient whose heart health will be analyzed.
+</span>
+</span>
+</label>
+<input id="p_name" placeholder="Full Name" required>
+</div>
+
+
+<div class="input-group">
+<label for="age">
+Age
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Age of the patient in years. Heart disease risk increases as age increases.
+</span>
+</span>
+</label>
+<input type="number" id="age" placeholder="Years" required>
+<div id="ageWarn" class="warning"></div>
+</div>
+
+
+<div class="input-group">
+<label for="gender">
+Gender
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Biological gender of the patient. Studies show males may have slightly higher heart disease risk.
+</span>
+</span>
+</label>
+<select id="gender">
+<option value="1">Male</option>
+<option value="0">Female</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="cp">
+Chest Pain Type
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Type of chest pain experienced by the patient.
+Typical Angina: pain caused by reduced blood flow to heart.
+Atypical Angina: unusual chest pain symptoms.
+Non-anginal Pain: pain not related to heart disease.
+Asymptomatic: no chest pain symptoms.
+</span>
+</span>
+</label>
+<select id="cp">
+<option value="0">Typical Angina</option>
+<option value="1">Atypical Angina</option>
+<option value="2">Non-anginal Pain</option>
+<option value="3">Asymptomatic</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="rbp">
+Resting Blood Pressure (mm Hg)
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Blood pressure measured while resting.
+Normal: 90-120 mmHg
+Elevated: 120-130
+High: above 130
+Very High: above 160
+</span>
+</span>
+</label>
+<input type="number" id="rbp" placeholder="e.g., 120" required>
+<div id="bpWarn" class="warning"></div>
+</div>
+
+
+<div class="input-group">
+<label for="chol">
+Cholesterol (mg/dl)
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Total cholesterol level in blood.
+Normal: below 200
+Borderline: 200-239
+High: above 240
+High cholesterol increases heart disease risk.
+</span>
+</span>
+</label>
+<input type="number" id="chol" placeholder="e.g., 200" required>
+<div id="cholWarn" class="warning"></div>
+</div>
+
+
+<div class="input-group">
+<label for="fbs">
+Fasting Blood Sugar > 120 mg/dl
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Indicates whether fasting blood sugar exceeds 120 mg/dl.
+Higher levels may indicate diabetes.
+</span>
+</span>
+</label>
+<select id="fbs">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="ecg">
+Resting ECG
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Electrocardiogram measuring electrical activity of the heart.
+Abnormal readings may indicate heart problems.
+</span>
+</span>
+</label>
+<select id="ecg">
+<option value="0">Normal</option>
+<option value="1">Abnormal (ST-T wave)</option>
+<option value="2">Left Ventricular Hypertrophy</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="mhr">
+Max Heart Rate Achieved
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Highest heart rate reached during exercise testing.
+Lower values may indicate heart disease.
+</span>
+</span>
+</label>
+<input type="number" id="mhr" placeholder="e.g., 150" required>
+<div id="hrWarn" class="warning"></div>
+</div>
+
+
+<div class="input-group">
+<label for="exang">
+Exercise Induced Angina
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Chest pain triggered during exercise.
+This may indicate reduced blood supply to the heart.
+</span>
+</span>
+</label>
+<select id="exang">
+<option value="0">No</option>
+<option value="1">Yes</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="old">
+ST Depression (Oldpeak)
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+ST depression during exercise compared to rest.
+Higher values may indicate heart disease.
+</span>
+</span>
+</label>
+<input type="number" step="0.1" id="old" placeholder="e.g., 1.5" required>
+<div id="oldWarn" class="warning"></div>
+</div>
+
+
+<div class="input-group">
+<label for="slp">
+Slope of Peak Exercise ST
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Slope of ST segment during peak exercise.
+Different slopes may indicate abnormal heart activity.
+</span>
+</span>
+</label>
+<select id="slp">
+<option value="0">Upsloping</option>
+<option value="1">Flat</option>
+<option value="2">Downsloping</option>
+</select>
+</div>
+
+
+<div class="input-group">
+<label for="ca">
+Major Vessels (0-3) colored by Fluoroscopy
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+Number of major blood vessels visible during fluoroscopy imaging.
+More blocked vessels may indicate higher heart disease risk.
+</span>
+</span>
+</label>
+<input type="number" id="ca" min="0" max="3" placeholder="0-3" required>
+</div>
+
+
+<div class="input-group">
+<label for="th">
+Thalassemia
+<span class="info-wrapper">
+<span class="info-icon">ⓘ</span>
+<span class="tooltip">
+A blood disorder affecting oxygen transport.
+Certain defects are associated with heart disease.
+</span>
+</span>
+</label>
+<select id="th">
+<option value="1">Normal</option>
+<option value="2">Fixed Defect</option>
+<option value="3">Reversible Defect</option>
+</select>
+</div>
+
+<button type="submit" class="btn">Analyze Heart Health</button>
+</form>
+  </div>
+</div>
+
+<div id="resModal" class="modal">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">×</span>
+        <h2>Analysis for: <span id="resName"></span></h2>
+        <div style="margin: 20px 0;">
+            <p>Calculated Probability:</p>
+            <h1 id="resProb">0%</h1>
+            <h3 id="resLevel">Assessment</h3>
+        </div>
+        <p id="proTip" style="font-style: italic; color: #555; margin-bottom: 20px;"></p>
+        
+        <button class="btn" onclick="downloadReport()">📥 Download Medical Report</button>
+        <button class="btn" style="background:#eee; color:#333;" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<script>
+    const BASE_URL = "http://127.0.0.1:5000";
+    let fullResponseData = null;
+
+    // Wait for the DOM to fully load before attaching event listeners
+    document.addEventListener("DOMContentLoaded", function () {
+        const form = document.getElementById("predictionForm");
+        
+        if (form) {
+            form.addEventListener("submit", function (e) {
+                // CRITICAL: This prevents the page from reloading
+                e.preventDefault();
+                console.log("Form submission prevented. Starting prediction...");
+                handlePrediction();
+            });
+        } else {
+            console.error("Form with id 'predictionForm' not found!");
+        }
+    });
+
+    // Helper to fill form with test data
+    function fillSampleData() {
+        const sample = {
+            p_name: "John Smith",
+            age: 65,
+            gender: "1",
+            cp: "0",
+            rbp: 155,
+            chol: 290,
+            fbs: "1",
+            ecg: "2",
+            mhr: 105,
+            exang: "1",
+            old: 2.8,
+            slp: "2",
+            ca: 2,
+            th: "2"
+        };
+
+        for (let id in sample) {
+            const el = document.getElementById(id);
+            if (el) el.value = sample[id];
+        }
+        console.log("Sample high-risk data loaded.");
+    }
+
+    // Main prediction function
+    async function handlePrediction() {
+        console.log("Prediction started...");
+
+        try {
+            // Collect form data
+            const data = {
+                patient_name: document.getElementById('p_name').value,
+                age: +document.getElementById('age').value,
+                gender: +document.getElementById('gender').value,
+                chest_pain: +document.getElementById('cp').value,
+                rest_bp: +document.getElementById('rbp').value,
+                cholesterol: +document.getElementById('chol').value,
+                sugar: +document.getElementById('fbs').value,
+                ecg: +document.getElementById('ecg').value,
+                max_hr: +document.getElementById('mhr').value,
+                exang: +document.getElementById('exang').value,
+                oldpeak: +document.getElementById('old').value,
+                slope: +document.getElementById('slp').value,
+                vessels: +document.getElementById('ca').value,
+                thal: +document.getElementById('th').value
+            };
+
+            if (!data.patient_name) {
+                alert("Please enter a patient name.");
+                return;
+            }
+
+            // Send request to backend
+            const response = await fetch(`${BASE_URL}/predict`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                credentials: "include",
+                body: JSON.stringify(data)
+            });
+
+            // Handle 401 Unauthorized (Session expired)
+            if (response.status === 401) {
+                alert("Session expired. Redirecting to login...");
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Parse response
+            let res;
+            try {
+                res = await response.json();
+            } catch {
+                throw new Error("Server returned invalid response");
+            }
+
+            if (!response.ok) {
+                throw new Error(res.error || "Internal Server Error");
+            }
+
+            // Update and Show Modal
+            document.getElementById('resProb').innerText = res.probability + "%";
+            document.getElementById('resLevel').innerText = res.risk_level;
+            document.getElementById('resLevel').style.color = res.color || "#800000";
+            document.getElementById('resName').innerText = res.patient_name;
+            
+            let tip;
+            if (res.risk_level === "High Risk") {
+                tip = "Priority: Clinical consultation advised.";
+            } else if (res.risk_level === "Moderate Risk") {
+                tip = "Consider lifestyle changes and medical advice.";
+            } else {
+                tip = "Maintain healthy habits and regular checkups.";
+            }
+            document.getElementById('proTip').innerText = tip;
+            
+            document.getElementById('resModal').style.display = "flex";
+            
+            // Save for PDF download
+            fullResponseData = { ...data, ...res };
+            console.log("Modal visible. Data received:", fullResponseData);
+
+        } catch (err) {
+            console.error("Critical Error:", err);
+            alert("An error occurred: " + err.message);
+        }
+    }
+
+    // Close modal
+    function downloadReport() {
+    if (!fullResponseData) 
+        return alert("No result data available to download.");
+
+    const inputs = {
+    Age: document.getElementById("age")?.value,
+    Gender: document.getElementById("gender")?.value,
+    "Chest Pain Type": document.getElementById("cp")?.value,
+    "Resting Blood Pressure": document.getElementById("rbp")?.value,
+    Cholesterol: document.getElementById("chol")?.value,
+    "Fasting Blood Sugar": document.getElementById("fbs")?.value,
+    "Rest ECG": document.getElementById("ecg")?.value,
+    "Max Heart Rate": document.getElementById("mhr")?.value,
+    "Exercise Angina": document.getElementById("exang")?.value,
+    Oldpeak: document.getElementById("old")?.value
+};
+    const reportData = {
+        ...fullResponseData,
+        inputs: inputs
+    };
+
+    fetch(`${BASE_URL}/download_report`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify(reportData)
+    })
+    .then(response => {
+        if (!response.ok) throw new Error("Report generation failed.");
+        return response.blob();
+    })
+    .then(blob => {
+        const url = window.URL.createObjectURL(blob);
+        const a = document.createElement("a");
+
+        a.href = url;
+        a.download = `${fullResponseData.patient_name}_HeartRiskReport.pdf`;
+
+        document.body.appendChild(a);
+        a.click();
+
+        window.URL.revokeObjectURL(url);
+        a.remove();
+    })
+    .catch(err => alert(err.message));
+}
+function closeModal() {
+    document.getElementById("resModal").style.display = "none";
+}
+function showWarning(id,message){
+const el=document.getElementById(id);
+el.style.display="block";
+el.innerText=message;
+}
+
+function hideWarning(id){
+const el=document.getElementById(id);
+el.style.display="none";
+}
+
+/* Age check */
+document.getElementById("age").addEventListener("input",function(){
+const v=this.value;
+if(v>65) showWarning("ageWarn","⚠ Higher heart disease risk at this age.");
+else hideWarning("ageWarn");
+});
+
+/* BP check */
+document.getElementById("rbp").addEventListener("input",function(){
+const v=this.value;
+if(v>160) showWarning("bpWarn","⚠ Very high blood pressure.");
+else if(v>130) showWarning("bpWarn","⚠ Elevated blood pressure.");
+else hideWarning("bpWarn");
+});
+
+/* Cholesterol */
+document.getElementById("chol").addEventListener("input",function(){
+const v=this.value;
+if(v>240) showWarning("cholWarn","⚠ High cholesterol level.");
+else if(v>200) showWarning("cholWarn","⚠ Borderline cholesterol.");
+else hideWarning("cholWarn");
+});
+
+/* Heart rate */
+document.getElementById("mhr").addEventListener("input",function(){
+const v=this.value;
+if(v<90) showWarning("hrWarn","⚠ Low maximum heart rate during test.");
+else hideWarning("hrWarn");
+});
+
+/* Oldpeak */
+document.getElementById("old").addEventListener("input",function(){
+const v=this.value;
+if(v>2) showWarning("oldWarn","⚠ High ST depression detected.");
+else hideWarning("oldWarn");
+});
+</script>
+</body>
+</html>
